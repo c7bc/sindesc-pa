@@ -57,7 +57,7 @@ export async function POST(request: NextRequest) {
 
   for (const tag of ALL_TAGS) {
     try {
-      revalidateTag(tag, 'page')
+      revalidateTag(tag, { expire: 0 })
       results.tags.push(tag)
     } catch (err) {
       results.errors.push(`tag:${tag}:${err instanceof Error ? err.message : String(err)}`)

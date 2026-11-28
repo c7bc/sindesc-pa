@@ -26,12 +26,12 @@ export async function POST(request: NextRequest) {
     const { collection, operation, slug } = body
 
     // Revalidate by tag (primary method)
-    revalidateTag(collection, 'page')
+    revalidateTag(collection, { expire: 0 })
 
     // Also revalidate specific paths based on collection
     switch (collection) {
       case 'posts':
-        revalidateTag('posts', 'page')
+        revalidateTag('posts', { expire: 0 })
         revalidatePath('/')
         revalidatePath('/publicacoes')
         revalidatePath('/contato')
@@ -43,27 +43,27 @@ export async function POST(request: NextRequest) {
         break
 
       case 'sites':
-        revalidateTag('sites', 'page')
+        revalidateTag('sites', { expire: 0 })
         revalidatePath('/', 'layout') // Revalidate entire app
         break
 
       case 'sindicato-page':
-        revalidateTag('sindicato-page', 'page')
+        revalidateTag('sindicato-page', { expire: 0 })
         revalidatePath('/sindicato')
         break
 
       case 'juridico-page':
-        revalidateTag('juridico-page', 'page')
+        revalidateTag('juridico-page', { expire: 0 })
         revalidatePath('/juridico')
         break
 
       case 'servicos-page':
-        revalidateTag('servicos-page', 'page')
+        revalidateTag('servicos-page', { expire: 0 })
         revalidatePath('/servicos')
         break
 
       case 'cta-sections':
-        revalidateTag('cta-sections', 'page')
+        revalidateTag('cta-sections', { expire: 0 })
         revalidatePath('/')
         revalidatePath('/sindicato')
         revalidatePath('/juridico')
@@ -74,7 +74,7 @@ export async function POST(request: NextRequest) {
         break
 
       case 'announcement-cards':
-        revalidateTag('announcement-cards', 'page')
+        revalidateTag('announcement-cards', { expire: 0 })
         revalidatePath('/')
         revalidatePath('/sindicato')
         revalidatePath('/juridico')
@@ -85,7 +85,7 @@ export async function POST(request: NextRequest) {
         break
 
       case 'categories':
-        revalidateTag('categories', 'page')
+        revalidateTag('categories', { expire: 0 })
         revalidatePath('/publicacoes')
         break
 
